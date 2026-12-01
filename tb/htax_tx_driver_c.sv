@@ -111,7 +111,13 @@ task htax_tx_driver_c::drive_thru_dut(htax_packet_c pkt);
 		if(i == pkt.length-1)	
 			htax_tx_intf.tx_eot <= 1'b1;
 	end
-
+	if(pkt.length == 1) begin
+		htax_tx_intf.tx_release_gnt <= 1'b1;
+	end
+	if(pkt.length == 1) begin
+		htax_tx_intf.tx_release_gnt <= 1'b1;
+		htax_tx_intf.tx_eot <= 1'b1;
+	end
 	//On next clk-posedge
 	//TO DO : Assign htax_tx_intf.tx_data to X and htax_tx_intf.tx_eot to zero
 	@(posedge htax_tx_intf.clk)
