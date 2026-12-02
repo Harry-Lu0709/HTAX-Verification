@@ -31,6 +31,10 @@ The HTAX specification describes a scalable design with configurable port count,
 
 ## 2. HTAX Architecture
 
+<p align="center">
+  <img src="./images/pic.svg" width="500">
+</p>
+
 ### Complete four-port system (ASCII block diagram)
 
 ```text
