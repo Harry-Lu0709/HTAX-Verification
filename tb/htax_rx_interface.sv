@@ -70,7 +70,7 @@ interface htax_rx_interface(input clk, rst_n);
 		property rx_vc_gnt_asserted_before_transaction;
 			@(posedge clk) disable iff(!rst_n)
 			($rose(rx_vc_gnt[i]))
-			|-> (rx_vc_gnt[i] until_with rx_vc_req[i]);
+			|-> (rx_vc_gnt[i] until_with |rx_sot);
 		endproperty
 
 		assert_rx_vc_gnt_asserted_before_transaction :
