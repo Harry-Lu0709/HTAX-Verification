@@ -97,7 +97,7 @@ class htax_scoreboard_c extends uvm_scoreboard;
 	//  1. If exp_q[port] is empty, the packet was never sent: report a uvm_error and return.
 	//  2. Otherwise take the packet at the front of exp_q[port] off the queue.
 	//  3. Compare vc, length and data. If any differs, report one uvm_error that shows both packets.
-	htax_tx_mon_packet_c pkt;
+	
 
 	function void compare_pkt(int port, htax_rx_mon_packet_c rx_mon_packet);
 		htax_tx_mon_packet_c pkt;
