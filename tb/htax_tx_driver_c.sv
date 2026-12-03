@@ -93,11 +93,14 @@ task htax_tx_driver_c::drive_thru_dut(htax_packet_c pkt);
 	htax_tx_intf.tx_data <= pkt.data[0];
 	htax_tx_intf.tx_outport_req <= 0;
 	htax_tx_intf.tx_vc_req <= 0;
-
+	if(pkt.length == 2) begin
+		htax_tx_intf.tx_release_gnt <= 1'b1;
+	end
 	//TO DO : On consecutive clk-posedges drive each of the packet's pkt.data on htax_tx_intf.tx_data
 	//TO DO : Assign htax_tx_intf.tx_sot to zero after first cycle
 	//TO DO : Assert htax_tx_intf.tx_release_gnt for one clock cycle when driving second last data packet
 	//TO DO : Assert htax_tx_intf.tx_eot for one clock cycle when driving last data packet
+	
 	for(int i=1; i < pkt.length; i++) begin  //TO DO : Replace XXX and YYY with appropriate values for a packet
 		@(posedge htax_tx_intf.clk)
 
@@ -111,9 +114,7 @@ task htax_tx_driver_c::drive_thru_dut(htax_packet_c pkt);
 		if(i == pkt.length-1)	
 			htax_tx_intf.tx_eot <= 1'b1;
 	end
-	if(pkt.length == 2) begin
-		htax_tx_intf.tx_release_gnt <= 1'b1;
-	end
+	
 	if(pkt.length == 1) begin
 		htax_tx_intf.tx_release_gnt <= 1'b1;
 		htax_tx_intf.tx_eot <= 1'b1;
