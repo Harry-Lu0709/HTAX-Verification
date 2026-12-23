@@ -221,6 +221,10 @@ The scoreboard uses a **separate FIFO queue for each destination port**:
 | `simple_random_test` | Random packets injected on one TX port | 15 TX / 15 RX | All four expected queues empty; zero UVM errors/fatals; TX and RX packets match. |
 | `multiport_test` | Random traffic on all four TX ports | 60 TX / 60 RX | All four expected queues empty; zero UVM errors/fatals; TX and RX packets match. |
 | `mix_sequence_test` | Sequentially runs six directed/randomized sequences: fixed destination, short packets, long packets with short delays, medium packets with fixed VC, port sweep, and random traffic | Depends on the sequence definitions | All generated TX/RX packets match; all four queues empty; zero UVM errors/fatals and no unexpected assertion failures. |
+| `tx3_data_test` | Sends a 23-beat packet from TX3 to RX0 using VC0 | 1 TX / 1 RX | RX0 must receive the correct TX3 payload. Detects Bug 1, where the TX2 and TX3 data inputs are swapped in the RX0 data multiplexer, causing a scoreboard mismatch. |
+| `same_dest_contention_test` | Concurrently sends 8-beat and 46-beat packets from TX0 and TX2 to RX3 using VC0 with identical initial delays | 2 TX / 2 RX | The arbiter must grant only one requester at a time. Detects Bug 2, where TX0 and TX2 are simultaneously granted access to the same destination, violating mutual exclusion. |
+| `simultaneous_eot_test` | Concurrently sends two 23-beat packets from TX0 to RX1 and TX3 to RX2 using VC0 with identical initial delays to align their EOT signals | 2 TX / 2 RX | Both RX ports must correctly receive their respective EOT signals. Detects Bug 3, where simultaneous EOT assertions from TX0 and TX3 suppress the selected RX EOT signal. |
+| `tx2_sot_test` | Sends a 20-beat packet from TX2 to RX3 using VC0 | 1 TX / 1 RX | RX3 SOT must remain asserted for exactly one clock cycle. Detects Bug 4, where packets originating from TX2 cause RX SOT to remain asserted for two consecutive cycles, triggering an SVA failure. |
 
 
 ## 8. UVM Notes
