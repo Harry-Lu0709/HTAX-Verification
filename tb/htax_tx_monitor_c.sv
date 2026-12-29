@@ -29,15 +29,18 @@ class htax_tx_monitor_c extends uvm_monitor;
 			bins dest_port[] = {[0:3]};
 		}
 
-		//TO DO (Task 1) : VC, LENGTH, X_DEST_PORT__VC, X_DEST_PORT__LENGTH, X_VC__LENGTH
-		VC : coverpoint tx_mon_packet.vc{
+		//The channel the packet was sent on
+		VC : coverpoint tx_mon_packet.vc {
 			bins vc[] = {[0:1]};
-			illegal_bins invalid_vc = default;
+			illegal_bins no_such_channel = {[2:$]};
 		}
-		LENGTH : coverpoint tx_mon_packet.length{
+
+		//Length, 3 to 63, in 16 bins
+		LENGTH : coverpoint tx_mon_packet.length {
 			bins length[16] = {[3:63]};
-			illegal_bins ill_len = {[$:2]};
+			illegal_bins too_short = {[0:2]};
 		}
+
 		X_DEST_PORT__VC : cross DEST_PORT, VC;
 		X_DEST_PORT__LENGTH : cross DEST_PORT, LENGTH;
 		X_VC__LENGTH : cross VC, LENGTH;
@@ -48,17 +51,18 @@ class htax_tx_monitor_c extends uvm_monitor;
 		option.per_instance = 1;
 		option.name = "cover_htax_tx_intf";
 
-		//TO DO (Task 2) : OUTPORT_REQ, TX_VC_REQ, TX_VC_GNT
-		OUTPORT_REQ : coverpoint htax_tx_intf.tx_outport_req{
-			bins tx_outport_req[] = {4'b0001, 4'b0010, 4'b0100, 4'b1000};
-			illegal_bins ill_outport_req = default;
+		OUTPORT_REQ : coverpoint htax_tx_intf.tx_outport_req {
+			bins outport_req[] = {1,2,4,8};
+			illegal_bins not_one_hot = {0,3,5,6,7,9,10,11,12,13,14,15};
 		}
-		TX_VC_REQ : coverpoint htax_tx_intf.tx_vc_req{
-			bins tx_vc_req[] = {2'b01, 2'b10, 2'b11};
-			illegal_bins ill_vc_req = {2'b00};
+
+		TX_VC_REQ : coverpoint htax_tx_intf.tx_vc_req {
+			bins vc_req[] = {1,2,3};
+			illegal_bins none = {0};
 		}
-		TX_VC_GNT : coverpoint htax_tx_intf.tx_vc_gnt{
-			bins tx_vc_gnt[] = {2'b01, 2'b10, 2'b11};
+
+		TX_VC_GNT : coverpoint htax_tx_intf.tx_vc_gnt {
+			bins vc_gnt[] = {1,2,3};
 		}
 	endgroup
 
@@ -107,5 +111,3 @@ class htax_tx_monitor_c extends uvm_monitor;
 	endtask : run_phase
 
 endclass : htax_tx_monitor_c
-
-
