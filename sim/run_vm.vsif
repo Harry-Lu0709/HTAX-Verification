@@ -1,0 +1,47 @@
+session htax_regress
+{
+	top_dir : $ENV(PWD)/regression/ ;
+};
+
+group all_tests {
+
+	scan_script: "vm_scan.pl ius.flt uvm.flt shell.flt" ;
+	timeout: 13000000;
+
+	test simple_random_test {
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simple_random_test" ;
+		count : 1;
+	};
+
+	test multiport_sequential_random_test {
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=multiport_sequential_random_test" ;
+		count : 5;
+	};
+
+	// TO DO (Task 3): one test entry per test you write. count is how many times
+	// the test runs, each run with a new seed.
+	test same_dest_test {
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=same_dest_test" ;
+		count : 5;
+	};
+
+	test tx3_data_test {
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=tx3_data_test" ;
+		count : 5;
+	};
+
+	test parallel_random_test {
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=parallel_random_test" ;
+		count : 5;
+	};
+
+	test packet_loss_test {
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=packet_loss_test" ;
+		count : 5;
+	};
+
+	test coverage_closure_test {
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=coverage_closure_test" ;
+		count : 1;
+	};
+};
