@@ -93,8 +93,20 @@ module top;
 		);
 
 	
+	// Arbitration coverage across all four TX ports
+	htax_contention_cov inst_contention_cov (
+		.clk         (clk),
+		.rst_n       (rst_n),
+		.outport_req ({inst_htax_tx_intf[3].tx_outport_req, inst_htax_tx_intf[2].tx_outport_req,
+		               inst_htax_tx_intf[1].tx_outport_req, inst_htax_tx_intf[0].tx_outport_req}),
+		.vc_req      ({inst_htax_tx_intf[3].tx_vc_req, inst_htax_tx_intf[2].tx_vc_req,
+		               inst_htax_tx_intf[1].tx_vc_req, inst_htax_tx_intf[0].tx_vc_req}),
+		.vc_gnt      ({inst_htax_tx_intf[3].tx_vc_gnt, inst_htax_tx_intf[2].tx_vc_gnt,
+		               inst_htax_tx_intf[1].tx_vc_gnt, inst_htax_tx_intf[0].tx_vc_gnt})
+	);
+
 	initial begin
-		//transfer interface instance to UVM, driver can get interface handle by uvm_config_db#(virtual htax_tx_interface)::get
+
 		uvm_config_db#(virtual interface htax_tx_interface)::set(null,"*tx_port[0]*","tx_vif",inst_htax_tx_intf[0]);
 		uvm_config_db#(virtual interface htax_tx_interface)::set(null,"*tx_port[1]*","tx_vif",inst_htax_tx_intf[1]);
 		uvm_config_db#(virtual interface htax_tx_interface)::set(null,"*tx_port[2]*","tx_vif",inst_htax_tx_intf[2]);
