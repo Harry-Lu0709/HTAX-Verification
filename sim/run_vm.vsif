@@ -21,7 +21,7 @@ group all_tests {
 	// TO DO (Task 3): one test entry per test you write. count is how many times
 	// the test runs, each run with a new seed.
 	test same_dest_test {
-		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=same_dest_test" ;
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=same_dest_contention_test" ;
 		count : 5;
 	};
 
@@ -31,12 +31,12 @@ group all_tests {
 	};
 
 	test parallel_random_test {
-		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=parallel_random_test" ;
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=tx2_sot_test" ;
 		count : 5;
 	};
 
 	test packet_loss_test {
-		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=packet_loss_test" ;
+		run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=simultaneous_eot_test" ;
 		count : 5;
 	};
 
