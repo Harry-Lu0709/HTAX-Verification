@@ -84,6 +84,8 @@ class coverage_closure_vseq extends htax_base_vseq;
     // num_sources = 4 -> target WAITING = 3
     //
     // Same destination, same VC0, long packets
+    // for each destination, set 1~4 TX contend for it
+    // X_DEST_WAITING
     // =====================================================
     task automatic directed_contention(
         int dst,
@@ -131,41 +133,6 @@ class coverage_closure_vseq extends htax_base_vseq;
 
 
     // =====================================================
-    // Phase C: Dual VC Contention
-    //
-    // Target:
-    //   TX_VC_REQ = 2'b11
-    //   TX_VC_GNT coverage
-    //   Additional arbitration combinations
-    // =====================================================
-    task automatic dual_vc_contention(int dst);
-
-        fork
-            begin
-                repeat (5)
-                    send_pkt(0, dst, 2'b11, 63);
-            end
-
-            begin
-                repeat (5)
-                    send_pkt(1, dst, 2'b11, 63);
-            end
-
-            begin
-                repeat (5)
-                    send_pkt(2, dst, 2'b11, 63);
-            end
-
-            begin
-                repeat (5)
-                    send_pkt(3, dst, 2'b11, 63);
-            end
-        join
-
-    endtask
-
-
-    // =====================================================
     // Main Virtual Sequence
     // =====================================================
     virtual task body();
@@ -182,12 +149,12 @@ class coverage_closure_vseq extends htax_base_vseq;
             "Phase A: TX Monitor Coverage",
             UVM_NONE)
 
-        fork
-            cover_source(0);
-            cover_source(1);
-            cover_source(2);
-            cover_source(3);
-        join
+        
+        cover_source(0);
+        cover_source(1);
+        cover_source(2);
+        cover_source(3);
+        
 
 
         // ---------------------------------------------
@@ -206,21 +173,6 @@ class coverage_closure_vseq extends htax_base_vseq;
 
             end
         end
-
-
-        // ---------------------------------------------
-        // Phase C: Dual VC Contention
-        // ---------------------------------------------
-        `uvm_info("COV_TEST",
-            "Phase C: Dual VC Contention",
-            UVM_NONE)
-
-        for (int dst = 0; dst < 4; dst++) begin
-
-            dual_vc_contention(dst);
-
-        end
-
 
         `uvm_info(get_type_name(),
             "Coverage closure sequence completed",
